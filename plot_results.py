@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from tqdm import tqdm
 from sklearn.linear_model import RANSACRegressor, LinearRegression
-run_type = "vit_swint"
+run_type = "hq_swint"
 pairable_df = pd.read_csv(f"{run_type}/real_tomato_matched_{run_type}_ms.csv")
 mask_size_thresholds = np.linspace(100, 15000, 200)
 sphere_thresholds = np.linspace(0.9, 4.0, 200)  # choose range & resolution
@@ -103,7 +103,7 @@ plt.savefig(f"{run_type}/corr.pdf")
 
 
 ########
-print("Plotting scatter")
+print(f"Plotting scatter: run:{run_type}, mask_size:{scatter_thres}, VFFR_elongation:{scatter_E}")
 fig, ax = plt.subplots(figsize=(5, 4.5))
 
 s_handles, l_handles = [], []
@@ -174,13 +174,13 @@ def plot_method(df, y_key, color, dark_color, label, s=12,marker='o',use_calibra
 t_df = pd.read_csv(f"{run_type}/real_tomato_matched_{run_type}_ms.csv")
 t_df["2D-LSeg"] *= 0.5/1729.537316070467 # 2D mask (metric) = 2D mask (pixel) * depth / focal length
 t_df = t_df.rename(columns={
-    "mesh_longest_diameter": "SAM3D",
+    "mesh_longest_diameter": "VF-FR",
     "RANSAC_PRadius": "RANSAC",
     "3D-LSeg": "LSeg3D",
     "2D-LSeg": "LSeg2D",
 })
 #plot_method(b_df, "SAM3D_SwinB", "red", "darkred", "Swin-B", s=15,marker='D')
-plot_method(t_df, "SAM3D", "green", "darkgreen", f"{run_type}", s=15,marker='s',use_calibrate=True)
+plot_method(t_df, "VF-FR", "green", "darkgreen", f"{run_type}", s=15,marker='s',use_calibrate=True)
 plot_method(t_df, "LSeg2D", "red", "darkred", f"{run_type}", s=15,marker='s',use_calibrate=False)
 
 #plot_method(gt_df, "GT_diameter", "#69b3e7", "#1f77b4", "GT", s=15,marker='o')

@@ -7,7 +7,7 @@
 
 `SizeEstimate.py` produces the size estimation of the mesh and from the baseline models. It will also use the output of `mask_quality.py` to align with the measured sizes.
 
-`plot_result.py` will generate the analysis in the paper from the output of `SizeEstimate.py`.
+`plot_result.py` will generate the analysis in the paper (Fig. 9(d) and MAE = 0.33 cm, maybe +-0.02 cm due to SAM-3D being a generative model that behave differently across machines) from the output of `SizeEstimate.py`.
 
 ## Installation
 Follow installation in the three submodules (SAM-3D, Grounded-SAM, and Foundation Stereo).

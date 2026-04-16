@@ -165,6 +165,8 @@ logger.add(
 for left_img_path in os.listdir(leftimages_dir):
     filename_dir = os.path.basename(left_img_path)[:-4]
     print(filename_dir)
+    if os.path.exists(f"{sam3d_output_folder}/{filename_dir}"): # skip if reconstructed
+        continue
     left_img, _ = load_image(f"{leftimages_dir}/{left_img_path}")
     sam3d_input_dir = f"{sam3d_data_directory}/{filename_dir}"
     print(sam3d_input_dir)
