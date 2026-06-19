@@ -20,7 +20,10 @@ log "Creating conda environment from environments/default.yml"
 conda env create -f environment.yml || log "Conda env may already exist; continuing"
 
 log "Activating conda environment: VF-FruitRecon"
+set +u
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate VF-FruitRecon
+set -u
 
 log "Python path: $(which python)"
 log "Python version: $(python --version)"
@@ -58,7 +61,9 @@ cd Grounded-Segment-Anything
 
 export AM_I_DOCKER=False
 export BUILD_WITH_CUDA=True
-export CUDA_HOME="${CUDA_HOME_PATH}"
+if command -v nvcc >/dev/null 2>&1; then
+    export CUDA_HOME="$(dirname "$(dirname "$(readlink -f "$(which nvcc)")")")"
+fi
 
 log "Installing segment_anything"
 python -m pip install -e segment_anything
